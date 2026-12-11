@@ -140,7 +140,7 @@ export function isSameDifficulty(
 }
 
 /**
- * The tag after "[Mod] NuttyB CE Raptors" in the lobby name: the difficulty, or
+ * The tag after "[Mod] NuttyB Raptors" in the lobby name: the difficulty, or
  * Custom when the settings aren't a built-in preset's.
  *
  * @param difficulty The active built-in preset's name, while its settings are

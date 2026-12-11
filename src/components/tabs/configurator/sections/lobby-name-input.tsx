@@ -48,7 +48,7 @@ export const LobbyNameInput: React.FC = () => {
             label={
                 <LabelWithTooltip
                     label='Name tag'
-                    tooltip='Follows [Mod] NuttyB CE Raptors in the lobby name. Empty: the difficulty, or Custom, and [No Mex]'
+                    tooltip='Follows [Mod] NuttyB Raptors in the lobby name. Empty: the difficulty, or Custom, and [No Mex]'
                 />
             }
             placeholder={getDefaultLobbyNameTag(difficultyName)}

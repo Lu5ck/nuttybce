@@ -206,7 +206,7 @@ describe('interpolateCommands', () => {
     test('interpolates template commands', () => {
         const commands = [
             '!preset coop',
-            '!rename [Mod] NuttyB CE Raptors $lobbyName$',
+            '!rename [Mod] NuttyB Raptors $lobbyName$',
             '!balance',
         ];
 
@@ -218,7 +218,7 @@ describe('interpolateCommands', () => {
 
         expect(result).toEqual([
             '!preset coop',
-            '!rename [Mod] NuttyB CE Raptors [Medium] [No Mex]',
+            '!rename [Mod] NuttyB Raptors [Medium] [No Mex]',
             '!balance',
         ]);
     });
@@ -234,7 +234,7 @@ describe('interpolateCommands', () => {
     test('handles mixed template and non-template commands', () => {
         const commands = [
             '!preset coop',
-            '!rename [Mod] NuttyB CE Raptors $lobbyName$',
+            '!rename [Mod] NuttyB Raptors $lobbyName$',
             '!teamsize 12',
         ];
 
@@ -247,7 +247,7 @@ describe('interpolateCommands', () => {
 
         expect(result).toEqual([
             '!preset coop',
-            '!rename [Mod] NuttyB CE Raptors [Epic Battle]',
+            '!rename [Mod] NuttyB Raptors [Epic Battle]',
             '!teamsize 12',
         ]);
     });
@@ -263,19 +263,17 @@ describe('Lobby name', () => {
 
     test('names the mod, then the difficulty or Custom', () => {
         expect(rename('Normal')).toBe(
-            '!rename [Mod] NuttyB CE Raptors [Normal] [No Mex]'
+            '!rename [Mod] NuttyB Raptors [Normal] [No Mex]'
         );
         expect(rename('Very Hard')).toBe(
-            '!rename [Mod] NuttyB CE Raptors [Very Hard] [No Mex]'
+            '!rename [Mod] NuttyB Raptors [Very Hard] [No Mex]'
         );
-        expect(rename()).toBe(
-            '!rename [Mod] NuttyB CE Raptors [Custom] [No Mex]'
-        );
+        expect(rename()).toBe('!rename [Mod] NuttyB Raptors [Custom] [No Mex]');
     });
 
     test('a custom name tag replaces the difficulty and No Mex tags', () => {
         expect(rename('Normal', 'Epic Battle')).toBe(
-            '!rename [Mod] NuttyB CE Raptors [Epic Battle]'
+            '!rename [Mod] NuttyB Raptors [Epic Battle]'
         );
     });
 

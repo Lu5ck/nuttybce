@@ -145,7 +145,7 @@ export const BASE_COMMANDS = [
     '!nowasting all',
     '!bSet unit_restrictions_nonukes 1',
     '!bSet raptor_queen_count $queenCount$',
-    '!rename [Mod] NuttyB CE Raptors $lobbyName$',
+    '!rename [Mod] NuttyB Raptors $lobbyName$',
     '!bSet draft_mode fair',
     '!balance',
 ] as const;
